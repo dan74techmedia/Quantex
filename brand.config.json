@@ -43,10 +43,11 @@
     "production": "api.deriv.com"
   },
 
-  "app_id": {
-    "staging": "35kxevs0YmkOzRRKUPh4a",
-    "production": "35kxevs0YmkOzRRKUPh4a"
+    "app_id": {
+    "staging": 16929,
+    "production": 16929
   },
+
   
   "colors": {
     "primary": "#118e1c",
