@@ -42,10 +42,12 @@
     "staging": "staging-api.deriv.com",
     "production": "api.deriv.com"
   },
+
   "app_id": {
-    "staging": 35kxevs0YmkOzRRKUPh4a
-    "production": 35kxevs0YmkOzRRKUPh4a
+    "staging": "35kxevs0YmkOzRRKUPh4a",
+    "production": "35kxevs0YmkOzRRKUPh4a"
   },
+  
   "colors": {
     "primary": "#118e1c",
     "secondary": "#85acb0",
