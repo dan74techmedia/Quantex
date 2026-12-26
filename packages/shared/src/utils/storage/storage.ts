@@ -12,8 +12,19 @@ type TCookieStorageThis = {
     value: unknown;
 };
 
+const parseStoredObject = (value: string | undefined | null, key: string) => {
+    try {
+        return JSON.parse(value || '{}');
+    } catch (error) {
+        if (!(error instanceof SyntaxError)) throw error;
+        // eslint-disable-next-line no-console
+        console.warn(`[Storage] Ignoring malformed JSON for "${key}".`);
+        return {};
+    }
+};
+
 const getObject = function (this: { getItem: (key: string) => string | null }, key: string) {
-    return JSON.parse(this.getItem(key) || '{}');
+    return parseStoredObject(this.getItem(key), key);
 };
 
 const setObject = function (this: { setItem: (key: string, value: string) => void }, key: string, value: unknown) {
@@ -137,7 +148,7 @@ InScriptStore.prototype = {
         }
     },
     getObject(key: string) {
-        return JSON.parse(this.get(key) || '{}');
+        return parseStoredObject(this.get(key), key);
     },
     setObject(key: string, value: unknown) {
         this.set(key, JSON.stringify(value));

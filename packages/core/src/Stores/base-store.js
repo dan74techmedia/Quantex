@@ -1,6 +1,6 @@
 import { action, intercept, makeObservable, observable, reaction, toJS, when } from 'mobx';
 
-import { isEmptyObject, isProduction, Validator } from '@deriv/shared';
+import { isEmptyObject, isProduction, LocalStore, SessionStore, Validator } from '@deriv/shared';
 
 /**
  * BaseStore class is the base class for all defined stores in the application. It handles some stuff such as:
@@ -191,8 +191,8 @@ export default class BaseStore {
      *
      */
     retrieveFromStorage() {
-        const local_storage_snapshot = JSON.parse(localStorage.getItem(this.store_name, {}));
-        const session_storage_snapshot = JSON.parse(sessionStorage.getItem(this.store_name, {}));
+        const local_storage_snapshot = LocalStore.getObject(this.store_name);
+        const session_storage_snapshot = SessionStore.getObject(this.store_name);
 
         const snapshot = { ...local_storage_snapshot, ...session_storage_snapshot };
 

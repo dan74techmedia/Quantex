@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 
 import { APIProvider, useMobileBridge } from '@deriv/api';
 import { Loading } from '@deriv/components';
-import { initFormErrorMessages, setUrlLanguage, setWebsocket } from '@deriv/shared';
+import { initFormErrorMessages, LocalStore, setUrlLanguage, setWebsocket } from '@deriv/shared';
 import { StoreProvider } from '@deriv/stores';
 import { BreakpointProvider } from '@deriv-com/quill-ui';
 import { getInitialLanguage, initializeI18n, TranslationProvider } from '@deriv-com/translations';
@@ -27,7 +27,7 @@ const App = ({ root_store }) => {
     const has_base = /^\/(br_)/.test(l.pathname);
     const { preferred_language } = root_store.client;
     const { is_dark_mode_on } = root_store.ui;
-    const is_dark_mode = is_dark_mode_on || JSON.parse(localStorage.getItem('ui_store'))?.is_dark_mode_on;
+    const is_dark_mode = is_dark_mode_on || LocalStore.getObject('ui_store')?.is_dark_mode_on;
     const language = preferred_language ?? getInitialLanguage();
     const { isBridgeAvailable, sendBridgeEvent } = useMobileBridge();
 

@@ -49,7 +49,13 @@
                 is_dark_theme = false;
             } else if (ui_store && ui_store.length > 0) {
                 // Fallback to localStorage if no URL parameter
-                is_dark_theme = JSON.parse(ui_store).is_dark_mode_on || false;
+                try {
+                    var stored_ui = JSON.parse(ui_store);
+                    is_dark_theme = !!(stored_ui && stored_ui.is_dark_mode_on);
+                } catch (error) {
+                    if (!(error instanceof SyntaxError)) throw error;
+                    console.warn('[App] Ignoring malformed saved UI settings.', error);
+                }
             }
 
             if (is_dark_theme) {
